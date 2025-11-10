@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcds4jju61qdd"]
+
+[ext_resource type="Script" uid="uid://c1e2dkod3xdxr" path="res://scenes/camera_zone.gd" id="1_00kvm"]
+
+[node name="CameraZone" type="Area2D"]
+script = ExtResource("1_00kvm")

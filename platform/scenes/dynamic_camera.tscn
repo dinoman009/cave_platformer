@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://k6ie0bhvn7v4"]
+
+[ext_resource type="Script" uid="uid://dk7g87f6nx3ro" path="res://scenes/dynamic_camera.gd" id="1_ca44f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44nif"]
+size = Vector2(2, 2)
+
+[node name="DynamicCamera" type="Camera2D"]
+limit_smoothed = true
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+script = ExtResource("1_ca44f")
+
+[node name="CameraFocus" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFocus"]
+shape = SubResource("RectangleShape2D_44nif")
+
+[connection signal="area_entered" from="CameraFocus" to="." method="_on_camera_focus_area_entered"]
